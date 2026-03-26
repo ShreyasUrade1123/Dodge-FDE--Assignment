@@ -1,0 +1,1577 @@
+/* ─── Reset ─── */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Chalet London 1960', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  background: #f4f4f4;
+  color: #111111;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: -0.01em;
+}
+
+.dark body, .dark {
+  background: #111111;
+  color: #ffffff;
+}
+
+.mono {
+  font-family: 'Chivo Mono', monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+/* ─── Header ─── */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 24px;
+  background: #f4f4f4;
+  border-bottom: 1px solid #d1d1d1;
+  height: 60px;
+  z-index: 100;
+}
+
+.dark .app-header {
+  background: #111111;
+  border-bottom-color: #333333;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.logo-icon {
+  display: flex;
+  align-items: center;
+  color: #111111;
+}
+
+.dark .logo-icon {
+  color: #E04E39;
+}
+
+.header-sep {
+  color: #d1d1d1;
+  font-weight: 300;
+}
+.dark .header-sep {
+  color: #333333;
+}
+
+.header-nav {
+  font-family: 'Chivo Mono', monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  color: #888888;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+}
+
+.header-nav-sep {
+  color: #d1d1d1;
+  font-size: 14px;
+  margin: 0 4px;
+}
+.dark .header-nav-sep {
+  color: #333333;
+}
+
+.header-nav.active {
+  color: #E04E39;
+  font-weight: 700;
+}
+.dark .header-nav.active {
+  color: #E04E39;
+}
+
+/* ─── Dark Mode Toggle ─── */
+.dark-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid #111111;
+  background: transparent;
+  color: #111111;
+  cursor: pointer;
+  transition: all 0.2s;
+  border-radius: 0;
+}
+
+.dark-toggle:hover {
+  background: #111111;
+  color: #ffffff;
+}
+
+.dark .dark-toggle {
+  border-color: #333333;
+  color: #ffffff;
+}
+
+.dark .dark-toggle:hover {
+  background: #ffffff;
+  color: #111111;
+}
+
+/* ─── Main Layout ─── */
+.app-main {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+.graph-wrapper {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  background: #f4f4f4;
+}
+
+.dark .graph-wrapper {
+  background: #111111;
+}
+
+/* ─── Graph Toolbar ─── */
+.graph-toolbar {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  display: flex;
+  gap: 8px;
+  z-index: 20;
+  flex-wrap: wrap;
+}
+
+.toolbar-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background: #ffffff;
+  border: 1px solid #111111;
+  border-radius: 0;
+  font-family: 'Chivo Mono', monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  color: #111111;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.1s;
+}
+
+.dark .toolbar-btn {
+  background: #161616;
+  border-color: #333333;
+  color: #ffffff;
+}
+
+.toolbar-btn:hover {
+  background: #E04E39;
+  color: #ffffff;
+  border-color: #E04E39;
+}
+
+.dark .toolbar-btn:hover {
+  background: #E04E39;
+  border-color: #E04E39;
+  color: #ffffff;
+}
+
+.toolbar-btn.overlay-btn.active {
+  background: #111111;
+  color: #ffffff;
+  border-color: #111111;
+}
+
+.dark .toolbar-btn.overlay-btn.active {
+  background: #E04E39;
+  border-color: #E04E39;
+}
+
+/* ─── Graph Search ─── */
+.graph-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: #ffffff;
+  border: 1px solid #111111;
+  border-radius: 0;
+  font-family: 'Chivo Mono', monospace;
+  font-size: 11px;
+  color: #111111;
+}
+
+.dark .graph-search {
+  background: #161616;
+  border-color: #333333;
+  color: #ffffff;
+}
+
+.graph-search input {
+  border: none;
+  outline: none;
+  background: none;
+  font-family: 'Chivo Mono', monospace;
+  font-size: 11px;
+  color: inherit;
+  width: 160px;
+}
+
+.graph-search input::placeholder {
+  color: #888888;
+  text-transform: uppercase;
+}
+.dark .graph-search input::placeholder {
+  color: #666666;
+}
+
+.search-clear {
+  border: none;
+  background: none;
+  color: #888888;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.search-clear:hover {
+  color: #E04E39;
+}
+
+/* ─── Header Highlight Badge ─── */
+.header-highlight-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: #E04E39;
+  color: #ffffff;
+  border-radius: 0;
+  font-family: 'Chivo Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  font-weight: 600;
+  animation: badgePulse 2s ease-in-out infinite;
+}
+
+.dark .header-highlight-badge {
+  background: #E04E39;
+  color: #ffffff;
+}
+
+@keyframes badgePulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+/* ─── Welcome / Guide Overlay ─── */
+.graph-welcome {
+  position: absolute;
+  top: 140px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #ffffff;
+  border: 1px solid #111111;
+  border-radius: 0;
+  padding: 24px;
+  z-index: 25;
+  box-shadow: none;
+  max-width: 620px;
+  text-align: center;
+}
+
+.dark .graph-welcome {
+  background: #161616;
+  border-color: #333333;
+}
+
+.welcome-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: none;
+  border: none;
+  font-size: 20px;
+  color: #888888;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.welcome-close:hover {
+  color: #E04E39;
+}
+
+.welcome-title {
+  font-family: 'Chivo Mono', monospace;
+  font-size: 12px;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: #111111;
+  margin-bottom: 16px;
+  letter-spacing: 0.05em;
+}
+
+.dark .welcome-title {
+  color: #ffffff;
+}
+
+.welcome-flow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.flow-step {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Chivo Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: #111111;
+}
+
+.dark .flow-step {
+  color: #ffffff;
+}
+
+.flow-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 0;
+  flex-shrink: 0;
+}
+
+.flow-arrow {
+  margin: 0 2px;
+  flex-shrink: 0;
+  color: #888888;
+}
+
+.welcome-hint {
+  margin-top: 16px;
+  font-family: 'Chalet London 1960', sans-serif;
+  font-size: 14px;
+  color: #666666;
+  line-height: 1.5;
+}
+.dark .welcome-hint {
+  color: #aaaaaa;
+}
+
+/* ─── Graph Legend ─── */
+.graph-legend {
+  position: absolute;
+  bottom: 24px;
+  left: 24px;
+  background: #ffffff;
+  border: 1px solid #111111;
+  border-radius: 0;
+  padding: 16px;
+  z-index: 20;
+  box-shadow: none;
+}
+
+.dark .graph-legend {
+  background: #161616;
+  border-color: #333333;
+}
+
+.legend-title {
+  font-family: 'Chivo Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  color: #E04E39;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 12px;
+}
+
+.legend-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Chivo Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  color: #111111;
+  font-weight: 600;
+}
+
+.dark .legend-item {
+  color: #ffffff;
+}
+
+.legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 0;
+  flex-shrink: 0;
+}
+
+/* ─── Graph Stats ─── */
+.graph-stats {
+  position: absolute;
+  bottom: 24px;
+  right: 24px;
+  background: #ffffff;
+  border: 1px solid #111111;
+  border-radius: 0;
+  padding: 12px 16px;
+  z-index: 20;
+  font-family: 'Chivo Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  color: #666666;
+  font-weight: 500;
+  display: flex;
+  gap: 16px;
+}
+
+.dark .graph-stats {
+  background: #161616;
+  border-color: #333333;
+  color: #aaaaaa;
+}
+
+.graph-stats span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.stat-num {
+  font-weight: 700;
+  color: #111111;
+}
+
+.dark .stat-num {
+  color: #ffffff;
+}
+
+/* ─── Graph Panel ─── */
+.graph-panel {
+  flex: 1;
+  position: relative;
+  background: #f4f4f4;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+}
+
+.dark .graph-panel {
+  background: #111111;
+}
+
+.graph-panel.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  color: #888888;
+  font-family: 'Chivo Mono', monospace;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.spinner {
+  width: 32px;
+  height: 32px;
+  border: 2px solid #111111;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.dark .spinner {
+  border-color: #ffffff;
+  border-top-color: transparent;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ─── Node Tooltip ─── */
+.node-tooltip {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 340px;
+  max-height: 500px;
+  background: #ffffff;
+  border: 1px solid #111111;
+  border-radius: 0;
+  box-shadow: none;
+  overflow-y: auto;
+  z-index: 50;
+}
+
+.dark .node-tooltip {
+  background: #161616;
+  border-color: #333333;
+}
+
+.tooltip-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid #111111;
+}
+
+.dark .tooltip-header {
+  border-bottom-color: #333333;
+}
+
+.tooltip-header h3 {
+  font-family: 'Chalet London 1960', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: #111111;
+}
+
+.dark .tooltip-header h3 {
+  color: #ffffff;
+}
+
+.tooltip-close {
+  background: none;
+  border: none;
+  font-size: 20px;
+  color: #888888;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.tooltip-close:hover {
+  color: #E04E39;
+}
+
+.tooltip-body {
+  padding: 16px 20px;
+}
+
+.tooltip-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 8px 0;
+  gap: 12px;
+}
+
+.tooltip-row.connections {
+  border-top: 1px solid #111111;
+  margin-top: 12px;
+  padding-top: 16px;
+}
+.dark .tooltip-row.connections {
+  border-top-color: #333333;
+}
+
+.tooltip-key {
+  font-family: 'Chivo Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  color: #888888;
+  font-weight: 600;
+  min-width: 100px;
+  flex-shrink: 0;
+}
+
+.dark .tooltip-key {
+  color: #666666;
+}
+
+.tooltip-val {
+  font-family: 'Chalet London 1960', sans-serif;
+  font-size: 14px;
+  color: #111111;
+  text-align: right;
+  word-break: break-all;
+}
+
+.dark .tooltip-val {
+  color: #ffffff;
+}
+
+.tooltip-more {
+  font-family: 'Chivo Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  color: #E04E39;
+  padding: 12px 0 4px;
+  text-align: center;
+}
+
+/* ─── Chat Panel ─── */
+.chat-panel {
+  width: 440px;
+  min-width: 400px;
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid #111111;
+  background: #ffffff;
+}
+
+.dark .chat-panel {
+  border-left-color: #333333;
+  background: #111111;
+}
+
+.chat-header {
+  padding: 24px;
+  border-bottom: 1px solid #111111;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.dark .chat-header {
+  border-bottom-color: #333333;
+}
+
+.chat-header h2 {
+  font-family: 'Chalet London 1960', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: #111111;
+  line-height: 1.2;
+}
+
+.dark .chat-header h2 {
+  color: #ffffff;
+}
+
+.chat-subtitle {
+  font-family: 'Chivo Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  color: #E04E39;
+  font-weight: 700;
+  margin-top: 4px;
+  display: block;
+}
+
+/* ─── Messages ─── */
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.chat-message {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.chat-message.user {
+  align-items: flex-end;
+}
+
+/* ─── Avatars ─── */
+.msg-avatar-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.msg-avatar-row.user-row {
+  justify-content: flex-end;
+}
+
+.bot-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 0;
+  background: #E04E39;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.dark .bot-avatar {
+  background: #E04E39;
+}
+
+.bot-name {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.bot-name strong {
+  font-family: 'Chalet London 1960', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: #111111;
+}
+
+.dark .bot-name strong {
+  color: #ffffff;
+}
+
+.bot-name span {
+  font-family: 'Chivo Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  color: #E04E39;
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+.user-label {
+  font-family: 'Chalet London 1960', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: #111111;
+}
+
+.dark .user-label {
+  color: #ffffff;
+}
+
+.user-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 0;
+  background: #111111;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.dark .user-avatar {
+  background: #333333;
+  color: #ffffff;
+}
+
+/* ─── Message Bubbles ─── */
+.message-content {
+  max-width: 100%;
+  font-family: 'Chalet London 1960', sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #111111;
+}
+
+.dark .message-content {
+  color: #e2e2e2;
+}
+
+.chat-message.user .message-content {
+  background: transparent;
+  color: #111111;
+  padding: 0;
+  border: none;
+  max-width: 85%;
+  text-align: right;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.dark .chat-message.user .message-content {
+  background: transparent;
+  color: #ffffff;
+}
+
+.chat-message.assistant .message-content {
+  padding: 8px 0;
+}
+
+.chat-message.error .message-content {
+  background: #111111;
+  color: #E04E39;
+  padding: 16px;
+  border-radius: 0;
+  border: 1px solid #E04E39;
+  font-family: 'Chivo Mono', monospace;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.dark .chat-message.error .message-content {
+  background: #161616;
+}
+
+.msg-text {
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.msg-text strong {
+  font-weight: 700;
+  color: #111111;
+}
+
+.dark .msg-text strong {
+  color: #ffffff;
+}
+
+.chat-message.user .msg-text strong {
+  color: #111111;
+}
+
+.dark .chat-message.user .msg-text strong {
+  color: #ffffff;
+}
+
+ul, ol {
+  padding-left: 20px;
+  margin: 12px 0;
+}
+
+li {
+  margin-bottom: 8px;
+}
+
+/* ─── Suggested Queries ─── */
+.suggested-queries {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.suggestion-chip {
+  padding: 12px 16px;
+  background: #f4f4f4;
+  border: 1px solid #111111;
+  border-radius: 0;
+  font-family: 'Chivo Mono', monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  color: #111111;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.15s;
+  text-align: left;
+  line-height: 1.4;
+}
+
+.suggestion-chip:hover:not(:disabled) {
+  background: #E04E39;
+  border-color: #E04E39;
+  color: #ffffff;
+}
+
+.suggestion-chip:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.dark .suggestion-chip {
+  background: #161616;
+  border-color: #333333;
+  color: #ffffff;
+}
+
+.dark .suggestion-chip:hover:not(:disabled) {
+  background: #E04E39;
+  border-color: #E04E39;
+  color: #ffffff;
+}
+
+/* ─── SQL Block ─── */
+.sql-block, .results-table-block {
+  margin-top: 16px;
+}
+
+.sql-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: 1px solid #111111;
+  color: #111111;
+  font-family: 'Chivo Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  padding: 6px 12px;
+  border-radius: 0;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.15s;
+}
+
+.sql-toggle:hover {
+  background: #111111;
+  color: #ffffff;
+}
+
+.dark .sql-toggle {
+  border-color: #333333;
+  color: #ffffff;
+}
+
+.dark .sql-toggle:hover {
+  background: #ffffff;
+  color: #111111;
+  border-color: #ffffff;
+}
+
+.sql-code {
+  margin-top: 8px;
+  padding: 16px;
+  background: #111111;
+  border: 1px solid #111111;
+  border-radius: 0;
+  font-family: 'Chivo Mono', monospace;
+  font-size: 11px;
+  color: #E04E39;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  line-height: 1.6;
+}
+
+.dark .sql-code {
+  background: #000000;
+  border-color: #333333;
+}
+
+/* ─── Results Table ─── */
+.results-table-wrapper {
+  margin-top: 8px;
+  overflow-x: auto;
+  border: 1px solid #111111;
+  border-radius: 0;
+  background: #ffffff;
+}
+
+.dark .results-table-wrapper {
+  border-color: #333333;
+  background: #111111;
+}
+
+.results-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: 'Chivo Mono', monospace;
+  font-size: 11px;
+}
+
+.results-table th {
+  background: #f4f4f4;
+  color: #111111;
+  font-weight: 700;
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 2px solid #111111;
+  white-space: nowrap;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.dark .results-table th {
+  background: #161616;
+  color: #ffffff;
+  border-bottom-color: #333333;
+}
+
+.results-table td {
+  padding: 8px 12px;
+  border-bottom: 1px solid #d1d1d1;
+  color: #111111;
+  white-space: nowrap;
+  max-width: 240px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dark .results-table td {
+  border-bottom-color: #333333;
+  color: #e2e2e2;
+}
+
+.results-table tr:last-child td {
+  border-bottom: none;
+}
+
+.results-table tbody tr:hover {
+  background: #f4f4f4;
+}
+
+.dark .results-table tbody tr:hover {
+  background: #161616;
+}
+
+/* ─── Highlight Info ─── */
+.highlight-info {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  font-family: 'Chivo Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  color: #E04E39;
+  cursor: pointer;
+  font-weight: 700;
+  padding: 6px 12px;
+  background: transparent;
+  border: 1px solid #E04E39;
+  border-radius: 0;
+  transition: all 0.15s;
+}
+
+.highlight-info:hover {
+  background: #E04E39;
+  color: #ffffff;
+}
+
+.dark .highlight-info {
+  border-color: #E04E39;
+  color: #E04E39;
+}
+
+.dark .highlight-info:hover {
+  background: #E04E39;
+  color: #ffffff;
+}
+
+.highlight-dot {
+  width: 6px;
+  height: 6px;
+  background: currentColor;
+  border-radius: 0;
+}
+
+/* ─── Typing Indicator ─── */
+.typing-indicator {
+  display: flex;
+  gap: 6px;
+  padding: 12px 0;
+}
+
+.typing-indicator span {
+  width: 8px;
+  height: 8px;
+  background: #E04E39;
+  border-radius: 0;
+  animation: bounce 1.4s infinite ease-in-out;
+}
+
+.dark .typing-indicator span {
+  background: #E04E39;
+}
+
+.typing-indicator span:nth-child(1) { animation-delay: 0s; }
+.typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+.typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
+
+/* ─── Chat Input Area ─── */
+.chat-input-area {
+  border-top: 1px solid #111111;
+  background: #ffffff;
+  padding: 0;
+}
+
+.dark .chat-input-area {
+  border-top-color: #333333;
+  background: #111111;
+}
+
+.input-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 24px 0;
+  font-family: 'Chivo Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  color: #E04E39;
+  font-weight: 700;
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  background: #E04E39;
+  border-radius: 0;
+  flex-shrink: 0;
+}
+
+.status-dot.rate-limited {
+  background: #E04E39;
+  animation: rateLimitPulse 1s ease-in-out infinite;
+}
+
+.chat-input-form {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  padding: 12px 24px 24px;
+}
+
+.chat-input-form textarea {
+  flex: 1;
+  padding: 12px 0;
+  background: transparent;
+  border: none;
+  color: #111111;
+  font-family: 'Chalet London 1960', sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  outline: none;
+  resize: none;
+  line-height: 1.5;
+  max-height: 120px;
+}
+
+.dark .chat-input-form textarea {
+  color: #ffffff;
+}
+
+.chat-input-form textarea::placeholder {
+  color: #888888;
+}
+.dark .chat-input-form textarea::placeholder {
+  color: #666666;
+}
+
+.chat-input-form button {
+  padding: 12px 24px;
+  background: #111111;
+  color: #ffffff;
+  border: 1px solid #111111;
+  border-radius: 0;
+  font-family: 'Chivo Mono', monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.15s;
+}
+
+.dark .chat-input-form button {
+  background: #ffffff;
+  color: #111111;
+  border-color: #ffffff;
+}
+
+.chat-input-form button:hover:not(:disabled) {
+  background: #E04E39;
+  border-color: #E04E39;
+  color: #ffffff;
+}
+
+.dark .chat-input-form button:hover:not(:disabled) {
+  background: #E04E39;
+  border-color: #E04E39;
+  color: #ffffff;
+}
+
+.chat-input-form button:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d1d1d1;
+  border-radius: 0;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #333333;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #111111;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #E04E39;
+}
+
+/* ─── Filter Toolbar ─── */
+.filter-toolbar {
+  position: absolute;
+  top: 64px;
+  left: 16px;
+  right: 16px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 0;
+  background: transparent;
+  border: none;
+}
+
+.filter-quick {
+  display: flex;
+  gap: 0;
+}
+
+.filter-quick-btn {
+  padding: 8px 12px;
+  font-family: 'Chivo Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  font-weight: 700;
+  border: 1px solid #111111;
+  border-radius: 0;
+  background: #ffffff;
+  color: #111111;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.dark .filter-quick-btn {
+  background: #111111;
+  border-color: #333333;
+  color: #bbbbbb;
+}
+
+.filter-quick-btn:first-child {
+  border-right: none;
+}
+
+.filter-quick-btn.active,
+.filter-quick-btn:hover {
+  background: #E04E39;
+  color: #ffffff;
+  border-color: #E04E39;
+}
+.dark .filter-quick-btn.active,
+.dark .filter-quick-btn:hover {
+  background: #E04E39;
+  color: #ffffff;
+  border-color: #E04E39;
+}
+
+.filter-chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  flex: 1;
+}
+
+.filter-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  font-family: 'Chivo Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  font-weight: 600;
+  border: 1px solid #111111;
+  border-radius: 0;
+  background: #ffffff;
+  color: #111111;
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+
+.dark .filter-chip {
+  background: #111111;
+  border-color: #333333;
+  color: #bbbbbb;
+}
+
+.filter-chip.inactive {
+  opacity: 0.3;
+  background: #f4f4f4;
+}
+
+.dark .filter-chip.inactive {
+  background: #111111;
+  opacity: 0.3;
+}
+
+.filter-chip:hover {
+  border-color: #E04E39;
+}
+
+.filter-chip-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 0;
+  flex-shrink: 0;
+}
+
+.filter-chip-count {
+  font-family: 'Chivo Mono', monospace;
+  font-size: 10px;
+  background: transparent;
+  color: #888888;
+  padding: 0;
+  border-radius: 0;
+}
+
+.dark .filter-chip-count {
+  color: #666666;
+}
+
+.cluster-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  font-family: 'Chivo Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  font-weight: 700;
+  border: 1px solid #111111;
+  border-radius: 0;
+  background: #ffffff;
+  color: #111111;
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+
+.dark .cluster-toggle {
+  background: #111111;
+  border-color: #333333;
+  color: #ffffff;
+}
+
+.cluster-toggle.active {
+  background: #E04E39;
+  color: #ffffff;
+  border-color: #E04E39;
+}
+
+/* ─── Clear Path Button ─── */
+.clear-path-btn {
+  position: absolute;
+  top: 112px;
+  right: 16px;
+  z-index: 20;
+  padding: 8px 16px;
+  font-family: 'Chivo Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  font-weight: 700;
+  background: #E04E39;
+  color: #ffffff;
+  border: 1px solid #E04E39;
+  border-radius: 0;
+  cursor: pointer;
+  transition: all 0.15s;
+  box-shadow: none;
+}
+
+.clear-path-btn:hover {
+  background: #111111;
+  border-color: #111111;
+}
+.dark .clear-path-btn:hover {
+  background: #ffffff;
+  color: #111111;
+  border-color: #ffffff;
+}
+
+/* ─── Path Info Indicator ─── */
+.path-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  margin-top: 12px;
+  border-radius: 0;
+  background: transparent;
+  border: 1px solid #E04E39;
+  color: #E04E39;
+  font-family: 'Chivo Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.path-dot {
+  width: 6px;
+  height: 6px;
+  background: #E04E39;
+  border-radius: 0;
+  animation: pathPulse 1.5s ease-in-out infinite;
+}
+
+/* ─── Export Button & Dropdown ─── */
+.export-container {
+  position: relative;
+}
+
+.export-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  font-family: 'Chivo Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  font-weight: 700;
+  border: 1px solid #111111;
+  border-radius: 0;
+  background: #ffffff;
+  color: #111111;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.dark .export-btn {
+  background: #111111;
+  border-color: #333333;
+  color: #bbbbbb;
+}
+
+.export-btn:hover {
+  background: #E04E39;
+  border-color: #E04E39;
+  color: #ffffff;
+}
+
+.dark .export-btn:hover {
+  background: #E04E39;
+  border-color: #E04E39;
+  color: #ffffff;
+}
+
+.export-dropdown {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 4px);
+  z-index: 100;
+  min-width: 160px;
+  background: #ffffff;
+  border: 1px solid #111111;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: hidden;
+}
+
+.dark .export-dropdown {
+  background: #111111;
+  border-color: #333333;
+}
+
+.export-dropdown button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 16px;
+  font-family: 'Chivo Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  font-weight: 600;
+  border: none;
+  background: none;
+  color: #111111;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.1s;
+}
+
+.dark .export-dropdown button {
+  color: #ffffff;
+}
+
+.export-dropdown button:hover {
+  background: #E04E39;
+  color: #ffffff;
+}
+
+.dark .export-dropdown button:hover {
+  background: #E04E39;
+}
+
+.export-dropdown button + button {
+  border-top: 1px solid #111111;
+}
+
+.dark .export-dropdown button + button {
+  border-top-color: #333333;
+}
+
+/* ─── Print Styles ─── */
+@media print {
+  .print-chat-only .graph-panel,
+  .print-chat-only .app-header,
+  .print-chat-only .chat-input-area,
+  .print-chat-only .export-container,
+  .print-chat-only .filter-toolbar,
+  .print-chat-only .graph-legend,
+  .print-chat-only .graph-stats {
+    display: none !important;
+  }
+
+  .print-chat-only .main-content {
+    display: block !important;
+  }
+
+  .print-chat-only .chat-panel {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    border: none !important;
+  }
+
+  .print-chat-only .chat-messages {
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  .print-chat-only .chat-header {
+    border-bottom: 2px solid #000 !important;
+    margin-bottom: 24px;
+  }
+}

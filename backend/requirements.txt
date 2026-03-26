@@ -1,0 +1,12 @@
+fastapi
+uvicorn[standard]
+google-generativeai
+networkx
+sqlparse
+pydantic
+sse-starlette
+python-dotenv
+slowapi
+limits
+pytest
+httpx
